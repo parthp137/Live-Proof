@@ -494,7 +494,9 @@ class LiveProof {
                 currentScore = confidence;
                 clearInterval(timer);
             }
-            scoreValue.textContent = Math.round(currentScore);
+            // Use floor-based formatting so 99.997 displays as 99.99 instead of rounding to 100.
+            const displayScore = Math.floor(currentScore * 100) / 100;
+            scoreValue.textContent = displayScore.toFixed(2);
         }, 30);
         
         // Set confidence level
